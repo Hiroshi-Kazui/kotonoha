@@ -1,0 +1,1 @@
+{"name":"t05-batch","hypothesis":"区切らず一括（モデル内部の30秒処理に任せる）。境目の脱落が最も少ないはず","method":"whisper_ov","params":{"segment":{"type":"none"},"repetition_penalty":1.1,"collapse_repeats":true},"postfix":null}

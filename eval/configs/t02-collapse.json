@@ -1,0 +1,1 @@
+{"name":"t02-collapse","hypothesis":"基準＋同じ並びの連続を1回に縮める。挿入（父の父の…などの誤作動）が大きく減るはず","method":"whisper_ov","params":{"segment":{"type":"fixed","sec":10},"repetition_penalty":1.1,"collapse_repeats":true},"postfix":null}

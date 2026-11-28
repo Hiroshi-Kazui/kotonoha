@@ -1,0 +1,1 @@
+{"name":"t03-pause30","hypothesis":"声の途切れ目で切る（最大30秒）。区切りの境目での脱落が減るはず","method":"whisper_ov","params":{"segment":{"type":"pause","max_sec":30,"min_sec":3,"silence_sec":0.5,"rel_db":-35},"repetition_penalty":1.1,"collapse_repeats":true},"postfix":null}

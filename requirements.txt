@@ -5,3 +5,7 @@ scipy
 soundfile
 PyAudioWPatch
 pytest
+rapidfuzz
+fugashi
+unidic-lite
+pypdf

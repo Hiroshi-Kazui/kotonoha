@@ -1,0 +1,1 @@
+{"name":"t04-overlap","hypothesis":"10秒を2秒重ねて切り、重複をつなぐ。境目の脱落が減るはず","method":"whisper_ov","params":{"segment":{"type":"overlap","sec":10,"overlap":2},"repetition_penalty":1.1,"collapse_repeats":true},"postfix":null}

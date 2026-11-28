@@ -1,0 +1,1 @@
+{"name":"app-pause30","hypothesis":"アプリ本体と同じ処理（直近60秒で無音を判定する途切れ目区切り＋繰り返し縮め）が、評価での t03-pause30 と同程度になるか確かめる","method":"app","params":{"max_sec":30},"postfix":null}

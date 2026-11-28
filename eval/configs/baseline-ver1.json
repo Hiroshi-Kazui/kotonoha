@@ -1,0 +1,14 @@
+{
+  "name": "baseline-ver1",
+  "hypothesis": "基準: ver1 アプリと同じ処理（turbo int8、GPU、10秒固定、repetition_penalty 1.1、後処理なし）",
+  "method": "whisper_ov",
+  "params": {
+    "model": "whisper-large-v3-turbo-int8-ov",
+    "device": "GPU",
+    "segment": {"type": "fixed", "sec": 10},
+    "repetition_penalty": 1.1,
+    "prompt": null,
+    "collapse_repeats": false
+  },
+  "postfix": null
+}

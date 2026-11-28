@@ -11,3 +11,7 @@ claude_result.json
 claude_result.txt
 setup.log
 transcripts/
+
+# 評価用の音声・原稿と試行の出力（個人の音声や原稿を含む）
+eval/data/
+eval/runs/

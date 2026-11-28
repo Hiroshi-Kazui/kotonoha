@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Whisper モデル（OpenVINO）の読み込みと文字起こし。"""
+import re
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL_ID = "OpenVINO/whisper-large-v3-turbo-int8-ov"
 MODEL_DIR = ROOT / "models" / "whisper-large-v3-turbo-int8-ov"
 REPETITION_PENALTY = 1.1
+
+
+def collapse_repeats(text):
+    """1〜10文字の同じ並びが4回以上続いたら1回にする（「父の父の父の…」のような誤作動の後始末）。"""
+    return re.sub(r"(.{1,10}?)\1{3,}", r"\1", text)
 
 
 def ensure_model():
@@ -56,4 +62,4 @@ class Transcriber:
         """ほぼ無音なら空文字を返す（無音を渡すと存在しない文章が出ることがあるため）。"""
         if is_silent(audio):
             return ""
-        return self._generate(audio)
+        return collapse_repeats(self._generate(audio))
