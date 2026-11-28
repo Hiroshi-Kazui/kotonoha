@@ -1,0 +1,6 @@
+openvino-genai
+huggingface_hub
+numpy
+scipy
+soundfile
+PyAudioWPatch

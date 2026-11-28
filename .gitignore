@@ -1,0 +1,13 @@
+# 環境・モデル
+.venv/
+models/
+__pycache__/
+
+# 録音・文字起こし・ログ（個人の会議内容を含む）
+*.wav
+result.json
+result.txt
+claude_result.json
+claude_result.txt
+setup.log
+transcripts/
