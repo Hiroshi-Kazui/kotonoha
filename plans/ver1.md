@@ -22,7 +22,8 @@
   - 変換処理は `bench.py:37` の `to_mono_16k` を移して使う。
 - `kotonoha/transcriber.py`：Whisper モデルの読み込みと文字起こし
   - モデルの場所と取得は `bench.py:24-25`（`MODEL_ID`／`MODEL_DIR`）と `bench.py:119` の `ensure_model` を移して使う。
-  - 文字起こしは `bench.py:154` と同じ `pipe.generate(..., language="<|ja|>", task="transcribe")` を使う。
+  - 文字起こしは `bench.py:154` と同じく日本語・書き起こし指定で `pipe.generate` を使う。
+  - 同じ言葉を出し続ける誤作動（実地確認で、10秒の区切りに「私は、」が148回並んだ）を抑えるため、`repetition_penalty = 1.1` を設定する。1.2 以上では通常の文字起こしも全区切りで変わり、`no_repeat_ngram_size` は Whisper では効かなかった（実測）。
   - GPU で読み込めなければ CPU に切り替える。
   - ほぼ無音の区切り（音量の最大値が 0.01 未満。`bench.py` の注意判定と同じ基準）は文字起こしせずに飛ばす。無音を Whisper に渡すと、存在しない文章が出ることがあるため。
 - `kotonoha/session.py`：開始から終了までのつなぎ役

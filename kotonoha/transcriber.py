@@ -9,6 +9,7 @@ from .audio import TARGET_SR, is_silent
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_ID = "OpenVINO/whisper-large-v3-turbo-int8-ov"
 MODEL_DIR = ROOT / "models" / "whisper-large-v3-turbo-int8-ov"
+REPETITION_PENALTY = 1.1
 
 
 def ensure_model():
@@ -37,11 +38,17 @@ class Transcriber:
                 errors.append(f"{device}: {type(e).__name__}: {e}")
         else:
             raise RuntimeError("モデルを読み込めませんでした。\n" + "\n".join(errors))
+        self._config = self._pipe.get_generation_config()
+        self._config.language = "<|ja|>"
+        self._config.task = "transcribe"
+        # 同じ言葉を出し続ける誤作動を抑える。1.2 以上では通常の文字起こしも全区切りで変わったため、
+        # 変化の小さい 1.1 にしている（no_repeat_ngram_size は Whisper では効かなかった）
+        self._config.repetition_penalty = REPETITION_PENALTY
         # 1回目は初期化を含んで遅いので、起動時に済ませておく
         self._generate(np.zeros(TARGET_SR, dtype=np.float32))
 
     def _generate(self, audio):
-        out = self._pipe.generate(audio.tolist(), language="<|ja|>", task="transcribe")
+        out = self._pipe.generate(audio.tolist(), self._config)
         texts = getattr(out, "texts", None)
         return (texts[0] if texts else str(out)).strip()
 
